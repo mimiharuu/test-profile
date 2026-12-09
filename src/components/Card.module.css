@@ -1,0 +1,43 @@
+.card {
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.sm {
+  max-width: 620px;
+}
+
+.md {
+  max-width: 760px;
+}
+
+.lg {
+  max-width: 980px;
+}
+
+.bar {
+  min-height: 2rem;
+  padding: 0.3rem 1rem;
+  background: var(--bar);
+  color: var(--bar-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.title {
+  display: block;
+}
+
+.body {
+  padding: 1.25rem;
+}
+
+@media (min-width: 700px) {
+  .body {
+    padding: 2rem;
+  }
+}

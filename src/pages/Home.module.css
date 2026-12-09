@@ -1,0 +1,26 @@
+.hello {
+  padding: 0.5rem 0;
+  text-align: center;
+}
+
+.heading {
+  font-size: 3rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 700px) {
+  .hello {
+    padding: 1.5rem 0;
+  }
+
+  .heading {
+    font-size: 4rem;
+  }
+}

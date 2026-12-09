@@ -1,0 +1,168 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #d9f6fa;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+html[data-theme='dark'] body {
+  background: #0b0529;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Day and night background images cross-fade when the theme changes */
+.bg {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: cover;
+  transition: opacity 0.6s ease;
+}
+
+.bg-sun {
+  background-image: url('../assets/bg-sun.png');
+  opacity: 1;
+}
+
+.bg-moon {
+  background-image: url('../assets/bg-moon.png');
+  opacity: 0;
+}
+
+/* Wide screens: stretch the 16:9 art so the sun and the cat both stay in view */
+@media (min-aspect-ratio: 4/3) {
+  .bg {
+    background-size: 100% 100%;
+  }
+}
+
+html[data-theme='dark'] .bg-sun {
+  opacity: 0;
+}
+
+html[data-theme='dark'] .bg-moon {
+  opacity: 1;
+}
+
+/* Page layout: header on top, content centred, footer at the bottom */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1rem 2rem;
+}
+
+.page-loading {
+  padding: 2rem;
+  text-align: center;
+}
+
+@media (min-width: 700px) {
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  .stage {
+    padding: 1.5rem 2rem 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bg,
+  .btn {
+    transition: none;
+  }
+}

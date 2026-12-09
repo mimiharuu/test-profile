@@ -1,0 +1,59 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 8, 30, 0.7);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow: auto;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--card-solid, #ffffff);
+  color: var(--text);
+}
+
+:global(html[data-theme='dark']) .dialog {
+  background: #14102f;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0.4rem 0.4rem 1rem;
+  background: var(--bar);
+  color: var(--bar-text);
+  font-weight: 700;
+}
+
+.close {
+  padding: 0.2rem 0.8rem;
+  border: 2px solid var(--bar-text);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--bar-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--bar-text);
+  color: var(--bar);
+}
+
+.content {
+  padding: 1.25rem;
+}

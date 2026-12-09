@@ -1,0 +1,72 @@
+@use 'variables' as *;
+
+// Theme tokens. The ThemeContext sets data-theme="light" or "dark" on <html>.
+:root {
+  --apc-blue: #{$apc-blue};
+  --apc-gold: #{$apc-gold};
+  --card: #{$card-light};
+  --text: #{$ink-light};
+  --muted: #{$muted-light};
+  --bar: #{$apc-blue};
+  --bar-text: #ffffff;
+  --link: #{$apc-blue};
+  --link-visited: #{$link-visited-light};
+  --link-hover: #{$link-hover-light};
+  --btn-bg: #{$apc-blue};
+  --btn-text: #ffffff;
+  --btn-hover-bg: #{$apc-gold};
+  --btn-hover-text: #{$ink-light};
+  --border: rgba(0, 51, 102, 0.3);
+  --panel: rgba(0, 51, 102, 0.08);
+  --focus: #{$apc-blue};
+  --error: #a3122a;
+
+  &[data-theme='dark'] {
+    --card: #{$card-dark};
+    --text: #{$ink-dark};
+    --muted: #{$muted-dark};
+    --bar: #{$apc-gold};
+    --bar-text: #{$night-ink};
+    --link: #{$link-dark};
+    --link-visited: #{$link-visited-dark};
+    --link-hover: #ffffff;
+    --btn-bg: #{$apc-gold};
+    --btn-text: #{$night-ink};
+    --btn-hover-bg: #ffffff;
+    --btn-hover-text: #{$night-ink};
+    --border: rgba(242, 169, 0, 0.45);
+    --panel: rgba(255, 255, 255, 0.08);
+    --focus: #{$apc-gold};
+    --error: #ff9aa8;
+  }
+}
+
+// Shared button style (used by <button> and <Link className="btn">)
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid var(--btn-bg);
+  border-radius: $radius;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:visited {
+    color: var(--btn-text);
+  }
+
+  &:hover {
+    background: var(--btn-hover-bg);
+    color: var(--btn-hover-text);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}

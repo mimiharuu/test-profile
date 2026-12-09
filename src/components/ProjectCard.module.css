@@ -1,0 +1,35 @@
+.card {
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.bar {
+  height: 1.6rem;
+  background: var(--bar);
+}
+
+.body {
+  padding: 1.25rem;
+}
+
+.name {
+  margin-bottom: 0.4rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}

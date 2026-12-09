@@ -1,0 +1,68 @@
+.top {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 0 auto;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+}
+
+.bottom {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--border);
+}
+
+.column h2 {
+  text-align: center;
+}
+
+.school {
+  padding: 0.5rem 0;
+}
+
+.school + .school {
+  border-top: 2px dashed var(--border);
+}
+
+.skills {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.skills li {
+  padding: 0.1rem 0;
+}
+
+@media (min-width: 700px) {
+  .top {
+    grid-template-columns: 240px 1fr;
+    align-items: start;
+  }
+
+  .picture {
+    margin: 0;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .column:first-child {
+    padding-right: 2rem;
+    border-right: 2px solid var(--border);
+  }
+
+  .column:last-child {
+    padding-left: 2rem;
+  }
+}
